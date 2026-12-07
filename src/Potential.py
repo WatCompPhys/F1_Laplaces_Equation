@@ -88,5 +88,4 @@ def jacobi(grid: list) -> list:
 
         phi, new_phi = new_phi, phi
 
-    print(phi)
     return phi
