@@ -2,11 +2,11 @@ import time
 import os
 import numpy as np
 import streamlit as st
-import src.constants as const
-import src.Potential as Potential
-from src.particle_class import particle
-from src.video import video
-from src.step_potential_switching import step_switching
+import constants as const
+import Potential
+from particle_class import particle
+from video import video
+from step_potential_switching import step_switching
 from proportional_potential_control import linear_stepping, exponential_stepping
 
 st.title("Particle in Box Simulation")
@@ -119,8 +119,6 @@ if st.button("Run Simulation"):
         )
 
         # Particle simulation
-        dt = 0.01
-        max_steps = 10000
         steps = 0
 
         disp_x = x - x_0
@@ -128,7 +126,7 @@ if st.button("Run Simulation"):
 
         while (not p.exit_box
                and (abs(disp_x) > .25 or abs(disp_y) > .25)
-               and steps < max_steps
+               and steps < const.max_steps
         ):
 
             new_values = exponential_stepping(x, y, x_0, y_0, L)
@@ -140,7 +138,7 @@ if st.button("Run Simulation"):
             p.update_pos(
                 phi,
                 dL,
-                dt,
+                const.dt,
                 X,
                 Y
             )
