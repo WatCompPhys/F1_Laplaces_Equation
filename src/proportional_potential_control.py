@@ -1,7 +1,8 @@
+import constants as const
 import numpy as np
 
 
-def linear_stepping(x:float, y:float, x0:float, y0:float, boxSize:float):
+def linear_stepping(x:float, y:float, x0:float, y0:float):
     """
     Returns potential values based on input locations,
     Potential is linearly proportional to the difference between the points,
@@ -11,14 +12,14 @@ def linear_stepping(x:float, y:float, x0:float, y0:float, boxSize:float):
     y_0 = destination y position.
     """
     
-    return [max(0,(x-x0)/boxSize),
-            max(0,(x0-x)/boxSize),
-            max(0,(y-y0)/boxSize),
-            max(0,(y0-y)/boxSize)]
+    return [max(0,(x-x0)/const.L),
+            max(0,(x0-x)/const.L),
+            max(0,(y-y0)/const.L),
+            max(0,(y0-y)/const.L)]
 
 
 
-def exponential_stepping(x:float, y:float, x0:float, y0:float, boxSize:float):
+def exponential_stepping(x:float, y:float, x0:float, y0:float):
     """
     Returns potential values based on input locations,
     Potential is exponentially proportional to the difference between the points,

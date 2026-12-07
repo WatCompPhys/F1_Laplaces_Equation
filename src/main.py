@@ -17,7 +17,7 @@ const.N = st.slider(
     "Grid size (N)",
     min_value=10,
     max_value=500,
-    value=50,
+    value=const.N,
     step=10
 )
 
@@ -25,56 +25,56 @@ const.tolerance = st.number_input(
     "Jacobi tolerance",
     min_value=1e-10,
     max_value=1e-2,
-    value=1e-4,
+    value=const.tolerance,
     format="%.1e"
 )
 
-L = st.number_input(
+const.L = st.number_input(
     "Box size (L)",
     min_value=1.0,
     max_value=100.0,
-    value=10.0,
+    value=const.L,
     step=1.0
 )
 
 x = st.number_input(
     "Particle x position",
     min_value=0.0,
-    max_value=float(L),
-    value=float(L / 2)
+    max_value=float(const.L),
+    value=float(const.L / 2)
 )
 
 y = st.number_input(
     "Particle y position",
     min_value=0.0,
-    max_value=float(L),
-    value=float(L / 2)
+    max_value=float(const.L),
+    value=float(const.L / 2)
 )
 
 x_0 = st.number_input(
     "Particle x position destination",
     min_value=0.0,
-    max_value=float(L),
-    value=float(L / 2)
+    max_value=float(const.L),
+    value=float(const.L / 2)
 )
 
 y_0 = st.number_input(
     "Particle y position destination",
     min_value=0.0,
-    max_value=float(L),
-    value=float(L / 2)
+    max_value=float(const.L),
+    value=float(const.L / 2)
 )
 
 
-particle_mass = st.number_input(
+const.particle_mass = st.number_input(
     "Particle mass",
     min_value=0.1,
-    value=1.0
+    value=const.particle_mass
 )
 
-particle_charge = st.number_input(
+const.particle_charge = st.number_input(
     "Particle charge",
-    value=1.0
+    value=const.particle_mass
 )
 
 # Video Parameter
@@ -106,15 +106,15 @@ if st.button("Run Simulation"):
         phi_history = [phi.copy()]
 
         # Coordinate system
-        X = np.linspace(0, L, const.N + 2)
-        Y = np.linspace(0, L, const.N + 2)
+        X = np.linspace(0, const.L, const.N + 2)
+        Y = np.linspace(0, const.L, const.N + 2)
 
         dL = X[1] - X[0]
 
         # Create particle
         p = particle(
-            mass=particle_mass,
-            charge=particle_charge,
+            mass=const.particle_mass,
+            charge=const.particle_charge,
             init_pos=[x, y]
         )
 
@@ -143,8 +143,7 @@ if st.button("Run Simulation"):
                 Y
             )
 
-            x = p.position[0]
-            y = p.position[1]
+            x, y = p.position
             
             disp_x = x - x_0
             disp_y = y - y_0
