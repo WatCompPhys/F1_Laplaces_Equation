@@ -1,5 +1,5 @@
 import numpy as np
-import src.constants as const
+import constants as const
 
 def boundaries(distribution):
     """
@@ -88,5 +88,4 @@ def jacobi(grid: list) -> list:
 
         phi, new_phi = new_phi, phi
 
-    print(phi)
     return phi
