@@ -17,20 +17,23 @@ def video(p: object, phi_history: list, X: list, Y: list, num_frames: int):
 
     fig, ax = plt.subplots(figsize=(8, 8), dpi=100)
 
+    scale = max(np.abs(phi_history[0]).max(), 1e-12)
     heatmap = ax.imshow(
-        phi_history[0],
+        phi_history[0] / scale,
         extent=[
             np.min(X),
             np.max(X),
             np.min(Y),
             np.max(Y)
         ],
+        vmin=-1,
+        vmax=1,
         origin="lower",
         cmap="magma",
         aspect="equal"
     )
 
-    fig.colorbar(heatmap, ax=ax, label="Potential")
+    fig.colorbar(heatmap, ax=ax, label="Potential / Frame Abs Max")
 
     ax.set_facecolor("black")
     ax.set_xlim(np.min(X), np.max(X))
@@ -71,7 +74,8 @@ def video(p: object, phi_history: list, X: list, Y: list, num_frames: int):
 
         for i in frame_indices:
             # Update the electric potential
-            heatmap.set_data(phi_history[i])
+            scale = max(np.abs(phi_history[i]).max(), 1e-12)
+            heatmap.set_data(phi_history[i] / scale)
 
             # Update particle position
             particle_plot.set_offsets([
