@@ -7,7 +7,7 @@ import Potential
 from particle_class import particle
 from video import video
 from step_potential_switching import step_switching
-from proportional_potential_control import linear_stepping, exponential_stepping
+from proportional_potential_control import pid_stepping
 
 st.title("Particle in Box Simulation")
 
@@ -120,6 +120,7 @@ if st.button("Run Simulation"):
 
         # Particle simulation
         steps = 0
+        state = {}
 
         disp_x = x - x_0
         disp_y = y - y_0
@@ -129,7 +130,7 @@ if st.button("Run Simulation"):
                and steps < const.max_steps
         ):
 
-            new_values = exponential_stepping(x, y, x_0, y_0, L)
+            new_values = pid_stepping(x, y, x_0, y_0, state)
             grid, first_time = Potential.get_values(distribution, grid, first_time, new_values)
 
             phi = Potential.jacobi(grid)
