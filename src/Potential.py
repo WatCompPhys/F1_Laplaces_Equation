@@ -1,5 +1,5 @@
 import numpy as np
-import src.constants as const
+import constants as const
 
 def boundaries(distribution):
     """
